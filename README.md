@@ -54,7 +54,7 @@ Karta wygląda normalnie: nie ma ramki telefonu ani małego okienka. Strona dost
 ### Z gotowej paczki (ręcznie)
 
 1. Pobierz `mobile-emulator-v*.zip` z zakładki [**Releases**](https://github.com/matmaxalez/mobilebrowser/releases).
-   Jeśli nie ma jeszcze wydania, kliknij na tej stronie **Code → Download ZIP** i użyj folderu `extension/`.
+   Najnowsza zbudowana paczka leży też w repozytorium: [`download/mobile-emulator.zip`](download/mobile-emulator.zip) (otwórz plik i kliknij **Download raw file**).
 2. Rozpakuj archiwum do stałego folderu. Nie usuwaj go później, bo Chrome wczytuje wtyczkę właśnie z niego.
 3. Wejdź na `chrome://extensions`.
 4. Włącz przełącznik **Tryb dewelopera** w prawym górnym rogu.
@@ -132,7 +132,7 @@ Otwórz ją, włącz wtyczkę i sprawdź, czy nagłówek zmienia się z „🖥�
 npm install
 npm run lint          # ESLint
 npm test              # testy E2E: prawdziwy Chromium + wtyczka (Playwright)
-npm run build         # paczka ZIP w dist/
+npm run build         # paczka ZIP w dist/ i download/mobile-emulator.zip (commituj ją razem ze zmianami)
 npm run screenshots   # odświeża zrzuty w docs/img/
 npm run icons         # generuje ikony PNG
 ```

@@ -67,4 +67,7 @@ const zip = Buffer.concat([...local, cenBuf, end]);
 writeFileSync(out, zip);
 // Unversioned copy, so .../releases/latest/download/mobile-emulator.zip is a stable link.
 writeFileSync(join(root, 'dist', 'mobile-emulator.zip'), zip);
-console.log(`${relative(root, out)} (${central.length / 2} files) + dist/mobile-emulator.zip`);
+// Committed copy, so the latest build can be downloaded straight from the repo.
+mkdirSync(join(root, 'download'), { recursive: true });
+writeFileSync(join(root, 'download', 'mobile-emulator.zip'), zip);
+console.log(`${relative(root, out)} (${central.length / 2} files) + dist/mobile-emulator.zip + download/mobile-emulator.zip`);

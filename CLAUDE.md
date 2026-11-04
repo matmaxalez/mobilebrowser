@@ -27,6 +27,7 @@ extension/                 ← the shippable extension (load this folder unpacke
 scripts/                   build.mjs (zip), make-icons.mjs, screenshots.mjs, demo-server.mjs
 test/                      node:test + Playwright E2E tests, fixtures/detect.html
 docs/                      RESEARCH.md, img/ (README screenshots)
+download/                  mobile-emulator.zip: latest build, committed so it can be handed out directly
 store-assets/              Chrome Web Store screenshots (1280×800) + promo tile, generated
 CHROMEWEBSTORE.md          store listing, permission justifications, privacy disclosures
 .claude/skills/            vendored chrome-extensions skill
@@ -39,7 +40,7 @@ CHROMEWEBSTORE.md          store listing, permission justifications, privacy dis
 npm install            # dev deps only (eslint, playwright)
 npm run lint
 npm test               # E2E: launches Chromium with the extension loaded (headless)
-npm run build          # dist/mobile-emulator-v<version>.zip
+npm run build          # dist/mobile-emulator-v<version>.zip + download/mobile-emulator.zip (committed: always commit it after building)
 npm run check          # lint + test + build — run before pushing
 npm run demo           # http://127.0.0.1:8787/detect "what does the site see" page
 npm run screenshots    # regenerate docs/img/*.png and store-assets/*.png

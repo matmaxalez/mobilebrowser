@@ -1,6 +1,7 @@
 node_modules/
 dist/
 *.zip
+!download/mobile-emulator.zip
 *.crx
 *.pem
 .DS_Store
