@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — Mobile Emulator – widok mobilny stron
 
-> Last Updated: 2026-09-29 (v1.1.0)
+> Last Updated: 2026-11-04 (v1.1.1)
 
 Single source of truth for the Chrome Web Store dashboard. Maintained per the vendored
 `chrome-extensions` skill (`.claude/skills/chrome-extensions`). Not shipped in the extension ZIP
@@ -147,6 +147,7 @@ https://github.com/matmaxalez/mobilebrowser
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 1.1.1 | 2026-11-04 | One more valid activation code (existing codes unchanged) | Draft (to submit) |
 | 1.1.0 | 2026-09-29 | Offline activation code required before first use | Draft (to submit) |
 | 1.0.1 | 2026-09-29 | Store-ready: user-facing manifest description, homepage_url, store assets, privacy policy | GitHub Release only |
 | 1.0.0 | 2026-09-29 | First release: full and lite modes, 11 device presets + custom, whole-tab / stretch / 1:1 views, inheritance for new tabs | GitHub Release only |
