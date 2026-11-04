@@ -2,10 +2,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: [SemVer](https://semver.org/lang/pl/).
 
-## [1.1.1] – 2026-11-04
+## [1.2.0] – 2026-11-04
 
-### Zmienione
-- Dodany nowy kod aktywacyjny (dotychczasowe kody nadal działają).
+### Usunięte
+- Aktywacja kodem. Wtyczka działa od razu po instalacji, bez wpisywania kodu. Usunięte też `scripts/generate-codes.mjs` i skróty kodów.
 
 ## [1.1.0] – 2026-09-29
 
