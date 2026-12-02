@@ -15,6 +15,7 @@ let devices = [];
 let tabState = null;
 let restricted = false;
 let activated = false;
+let free = false;
 let busy = false;
 
 async function send(msg) {
@@ -60,7 +61,7 @@ function currentDevice() {
 function render() {
   els.activation.hidden = activated;
   els.main.hidden = !activated;
-  els.licenseInfo.hidden = !activated;
+  els.licenseInfo.hidden = !activated || free;
   els.activateBtn.disabled = busy;
   if (!activated) return;
 
@@ -147,7 +148,7 @@ async function init() {
     tabId = tab?.id ?? null;
   }
   const res = await send({ type: 'getState', tabId });
-  ({ settings, devices, tabState, restricted, activated } = res);
+  ({ settings, devices, tabState, restricted, activated, free } = res);
   renderDevices();
   render();
 

@@ -57,7 +57,7 @@ export async function startServer(port = 0) {
   return { server, url: `http://127.0.0.1:${server.address().port}/probe` };
 }
 
-export async function launch({ ignoreHTTPSErrors = false, activated = true } = {}) {
+export async function launch({ ignoreHTTPSErrors = false, activated = true, extPath = EXT_PATH } = {}) {
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mobemu-'));
   const context = await chromium.launchPersistentContext(userDataDir, {
     channel: 'chromium',
@@ -65,8 +65,8 @@ export async function launch({ ignoreHTTPSErrors = false, activated = true } = {
     viewport: null,
     ignoreHTTPSErrors,
     args: [
-      `--disable-extensions-except=${EXT_PATH}`,
-      `--load-extension=${EXT_PATH}`,
+      `--disable-extensions-except=${extPath}`,
+      `--load-extension=${extPath}`,
       '--window-size=1280,900'
     ]
   });

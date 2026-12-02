@@ -7,6 +7,9 @@ const PREFIX = 'MOB';
 const CODE_LEN = 16;
 const VALID = new Set(LICENSE_HASHES);
 
+// The variant built with `scripts/build.mjs --free` replaces this module.
+export const FREE = false;
+
 export function normalizeCode(code) {
   let s = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (s.startsWith(PREFIX) && s.length === PREFIX.length + CODE_LEN) s = s.slice(PREFIX.length);

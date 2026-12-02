@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: [SemVer](https://semver.org/lang/pl/).
 
+## [Nieopublikowane]
+
+### Dodane
+- Wariant bez kodów aktywacyjnych: `npm run build:free` tworzy `dist/mobile-emulator-free-v<wersja>.zip` i rozpakowany folder `dist/mobile-emulator-free/`. Emulacja działa od razu, bez formularza aktywacji, a do paczki nie trafiają skróty kodów. Wydanie na GitHubie zawiera obie paczki.
+
 ## [1.1.0] – 2026-09-29
 
 ### Dodane

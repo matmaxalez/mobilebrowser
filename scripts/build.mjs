@@ -1,13 +1,39 @@
 // Packs extension/ into dist/mobile-emulator-v<version>.zip (Chrome Web Store
 // upload / manual install). Dependency-free ZIP writer.
-import { readFileSync, readdirSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+//
+// `--free` builds the variant without activation codes instead:
+// dist/mobile-emulator-free-v<version>.zip plus the unpacked folder
+// dist/mobile-emulator-free/ (load it directly in chrome://extensions).
+// It swaps src/license.js for an always-activated stub and drops the hashes.
+import { readFileSync, readdirSync, statSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { join, relative, sep, dirname } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
 
 const root = new URL('..', import.meta.url).pathname;
 const src = join(root, 'extension');
 const manifest = JSON.parse(readFileSync(join(src, 'manifest.json'), 'utf8'));
-const out = join(root, 'dist', `mobile-emulator-v${manifest.version}.zip`);
+const free = process.argv.includes('--free');
+const base = free ? 'mobile-emulator-free' : 'mobile-emulator';
+const out = join(root, 'dist', `${base}-v${manifest.version}.zip`);
+
+const FREE_LICENSE = `// Variant without activation codes (built by scripts/build.mjs --free).
+export const FREE = true;
+export async function isActivated() { return true; }
+export async function activate() {}
+export async function deactivate() {}
+`;
+
+// Relative path (with '/') -> file contents, after the variant's overrides.
+function variantFiles() {
+  const files = new Map();
+  for (const file of walk(src)) files.set(relative(src, file).split(sep).join('/'), readFileSync(file));
+  if (!free) return files;
+  files.delete('src/license-hashes.js');
+  files.set('src/license.js', Buffer.from(FREE_LICENSE));
+  const m = { ...manifest, name: `${manifest.name} (bez aktywacji)` };
+  files.set('manifest.json', Buffer.from(JSON.stringify(m, null, 2) + '\n'));
+  return files;
+}
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -34,9 +60,9 @@ let offset = 0;
 // Fixed timestamp keeps builds reproducible (2026-01-01 00:00).
 const dosTime = 0, dosDate = ((2026 - 1980) << 9) | (1 << 5) | 1;
 
-for (const file of walk(src)) {
-  const name = Buffer.from(relative(src, file).split(sep).join('/'));
-  const data = readFileSync(file);
+const files = variantFiles();
+for (const [path, data] of files) {
+  const name = Buffer.from(path);
   const comp = deflateRawSync(data, { level: 9 });
   const crc = crc32(data);
   const head = Buffer.alloc(30);
@@ -66,5 +92,13 @@ mkdirSync(join(root, 'dist'), { recursive: true });
 const zip = Buffer.concat([...local, cenBuf, end]);
 writeFileSync(out, zip);
 // Unversioned copy, so .../releases/latest/download/mobile-emulator.zip is a stable link.
-writeFileSync(join(root, 'dist', 'mobile-emulator.zip'), zip);
-console.log(`${relative(root, out)} (${central.length / 2} files) + dist/mobile-emulator.zip`);
+writeFileSync(join(root, 'dist', `${base}.zip`), zip);
+if (free) {
+  const dir = join(root, 'dist', base);
+  rmSync(dir, { recursive: true, force: true });
+  for (const [path, data] of files) {
+    mkdirSync(dirname(join(dir, path)), { recursive: true });
+    writeFileSync(join(dir, path), data);
+  }
+}
+console.log(`${relative(root, out)} (${central.length / 2} files) + dist/${base}.zip${free ? ` + dist/${base}/` : ''}`);

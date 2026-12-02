@@ -45,6 +45,8 @@ Karta wygląda normalnie: nie ma ramki telefonu ani małego okienka. Strona dost
 
 Po instalacji wtyczka prosi o **kod aktywacyjny** w formacie `MOB-XXXX-XXXX-XXXX-XXXX`. Kliknij ikonę wtyczki, wpisz kod i kliknij **Aktywuj**. Wielkość liter, spacje i myślniki nie mają znaczenia. Kod sprawdzany jest offline i wpisuje się go tylko raz. Dezaktywacja: link „dezaktywuj” na dole okna wtyczki.
 
+**Wersja bez kodów aktywacyjnych:** pobierz `mobile-emulator-free.zip` z [najnowszego wydania](https://github.com/matmaxalez/mobilebrowser/releases/latest) albo zbuduj ją sam poleceniem `npm run build:free`. Gotowy do załadowania folder pojawi się w `dist/mobile-emulator-free/` (w `chrome://extensions` → *Załaduj rozpakowane*). Ta wersja działa od razu po instalacji i nazywa się „Mobile Emulator – widok mobilny stron (bez aktywacji)”.
+
 <details>
 <summary>Dla właściciela: generowanie kodów</summary>
 
@@ -97,6 +99,7 @@ git clone https://github.com/matmaxalez/mobilebrowser.git
 cd mobilebrowser
 npm install        # potrzebne tylko do testów i budowania
 npm run build      # tworzy dist/mobile-emulator-v<wersja>.zip
+npm run build:free # wersja bez kodów aktywacyjnych: dist/mobile-emulator-free-v<wersja>.zip + folder dist/mobile-emulator-free/
 ```
 
 Możesz też załadować folder `extension/` bezpośrednio jako rozpakowaną wtyczkę.

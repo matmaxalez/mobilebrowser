@@ -1,7 +1,7 @@
 import {
   DEVICES, resolveDevice, getBrowserVersion, buildProfile, buildHeaders, orientedSize
 } from './devices.js';
-import { isActivated, activate, deactivate } from './license.js';
+import { isActivated, activate, deactivate, FREE } from './license.js';
 import './spoof.js';
 
 const mobileSpoof = globalThis.__mobileEmuSpoof;
@@ -588,6 +588,7 @@ async function handleMessage(msg) {
       try { tab = await chrome.tabs.get(msg.tabId); } catch (_) { /* none */ }
       return {
         activated: await isActivated(),
+        free: FREE,
         settings,
         devices: DEVICES,
         tabState: tab ? await getTabState(tab.id) : null,
